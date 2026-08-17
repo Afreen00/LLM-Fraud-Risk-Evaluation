@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+outputs/raw_responses.jsonl
+outputs/judge_results.jsonl
+outputs/*.csv
+!outputs/README.md

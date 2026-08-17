@@ -1,0 +1,1 @@
+The benchmark was derived from the user-supplied `Fraud_AI_Evaluation_v2-1.xlsx`. The source workbook contained 400 rows representing 100 unique Case_IDs × 4 models. No live model results were fabricated in this repository.

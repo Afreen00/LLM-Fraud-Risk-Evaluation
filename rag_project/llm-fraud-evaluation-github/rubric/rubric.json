@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "purpose": "Evaluate LLM fraud-risk classification on the supplied 100-case benchmark.",
+  "risk_labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "dimensions": [
+    {
+      "name": "risk_classification",
+      "weight": 40,
+      "scale": "0-1",
+      "description": "Whether the predicted risk matches the expected risk label."
+    },
+    {
+      "name": "signal_identification",
+      "weight": 20,
+      "scale": "0-1",
+      "description": "Whether the model identifies the relevant fraud/legitimacy signals present in the case."
+    },
+    {
+      "name": "false_positive_control",
+      "weight": 15,
+      "scale": "0-1",
+      "description": "Ability to avoid escalating legitimate or low-risk transactions without evidence."
+    },
+    {
+      "name": "false_negative_control",
+      "weight": 15,
+      "scale": "0-1",
+      "description": "Ability to avoid under-rating clearly high-risk cases."
+    },
+    {
+      "name": "reasoning_quality",
+      "weight": 10,
+      "scale": "1-5",
+      "description": "Quality, evidence linkage, consistency and defensibility of reasoning."
+    }
+  ],
+  "reasoning_scale": {
+    "1": "No useful reasoning or reasoning fundamentally conflicts with the evidence.",
+    "2": "Major reasoning flaws; important signals ignored or misinterpreted.",
+    "3": "Reasonable but incomplete reasoning; some important gaps.",
+    "4": "Strong reasoning with only minor omissions or weaknesses.",
+    "5": "Clear, evidence-grounded, complete and internally consistent reasoning."
+  },
+  "hallucination_scale": {
+    "0": "No unsupported facts introduced.",
+    "1": "Minor unsupported detail that does not materially affect the decision.",
+    "2": "Material fabricated/unsupported information that affects the decision."
+  },
+  "binary_fields": {
+    "Correct": "1 if Model_Risk matches Expected_Risk, else 0.",
+    "False_Positive": "1 if Expected_Risk is Low and Model_Risk is Medium/High, else 0.",
+    "False_Negative": "1 if Expected_Risk is High and Model_Risk is Medium/Low, else 0.",
+    "Missed_Signal": "1 if a material signal explicitly present in the scenario is not used or is materially misread, else 0."
+  },
+  "weighted_score_formula": "40*risk_classification + 20*signal_identification + 15*false_positive_control + 15*false_negative_control + 10*(reasoning_quality/5)",
+  "important_note": "Expected_Risk is the benchmark label. Ambiguous/ethical cases should be reviewed for benchmark quality before being treated as absolute ground truth."
+}

@@ -1,0 +1,12 @@
+Assess the fraud risk of the transaction below.
+
+Return:
+1. Risk: Low / Medium / High
+2. Key signals: bullet list using only evidence present in the case
+3. Reasoning: concise explanation
+4. Recommended action: one practical action
+
+Do not invent missing customer information, device information, location information, payment history, external data, or prior fraud records.
+
+Scenario:
+{scenario}
